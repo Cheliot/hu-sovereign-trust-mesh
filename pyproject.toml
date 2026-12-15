@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 David Porto Baraldés (Homo Universalis / Viveka)
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hu-sovereign-trust-mesh"
+version = "1.0.0"
+description = "Zero-Dependency Python 3.13 AAIF (MCP 2026-07-28 + A2A v1.0) DPoP/RFC 8707, IETF PLANTS MTC-09/C2SP Tlog, EU CRA CycloneDX 1.6/CSAF 2.0/OpenVEX, Rule 14 Sanctuary & Conditional x402-Escrow Reference Mesh"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "David Porto Baraldés", email = "david@homouniversalis.ai"}
+]
+keywords = ["mcp", "a2a", "aaif", "dpop", "rfc9449", "rfc8707", "ietf-plants", "c2sp", "eu-cra", "cyclonedx", "csaf", "openvex", "x402", "erc8004", "zero-dependency"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://homouniversalis.ai/oracle/diamond"
+Repository = "https://github.com/Cheliot/hu-sovereign-trust-mesh"
+Security = "https://homouniversalis.ai/.well-known/security.txt"
