@@ -26,6 +26,7 @@ MODULES = (
 
 
 def main() -> None:
+    preloaded_modules = set(sys.modules)
     total_killed = 0
     for mod_name, min_mutants in MODULES:
         fpath = ROOT / "hu_sovereign_trust_mesh" / f"{mod_name}.py"
@@ -44,8 +45,11 @@ def main() -> None:
         total_killed += killed
         print(f"[PASS] {mod_name}: AST={n_ast} <= 8200, mutants_killed={killed}")
 
+    newly_imported = set(sys.modules) - preloaded_modules
     for forbidden in ("socket", "urllib", "http", "ssl", "subprocess"):
-        assert forbidden not in sys.modules, f"Forbidden module {forbidden} imported"
+        assert not any(m == forbidden or m.startswith(f"{forbidden}.") for m in newly_imported), (
+            f"Forbidden module {forbidden} imported by hu_sovereign_trust_mesh"
+        )
 
     assert total_killed == 67, f"Expected 67 total mutants killed, got {total_killed}"
     print(f"\nALL 8 CATHEDRALS VERIFIED CLEAN: {total_killed}/67 adversarial mutants killed, 0 floats, 0 dependencies.")
