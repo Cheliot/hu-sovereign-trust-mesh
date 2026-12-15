@@ -1007,4 +1007,4 @@ def run_self_tests() -> dict[str, object]:
 if __name__ == "__main__":
     res = run_self_tests()
     assert bool(res["all_passed"])
-    print(json.dumps(res, sort_keys=bool(1)))
+    print(json.dumps(res))

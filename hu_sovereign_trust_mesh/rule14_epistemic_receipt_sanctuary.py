@@ -673,4 +673,4 @@ def run_self_tests() -> dict[str, object]:
 if __name__ == "__main__":
     res = run_self_tests()
     assert res["all_passed"] is True
-    print(json.dumps(res, sort_keys=True))
+    print(json.dumps(res))

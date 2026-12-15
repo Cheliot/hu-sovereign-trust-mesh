@@ -607,4 +607,4 @@ def run_self_tests():
 if __name__ == "__main__":
     r = run_self_tests()
     assert r["all_passed"] is True
-    print(json.dumps(r, sort_keys=True))
+    print(json.dumps(r))

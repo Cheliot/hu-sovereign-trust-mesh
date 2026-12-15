@@ -945,7 +945,7 @@ def run_self_tests() -> dict[str, object]:
         and _rej("a" * 9000)
         and _rej(pm8, expected_resource=r_uri, access_token=ta, token_claims=cyc)
         and not r8["valid"]
-        and can not in json.dumps(r8, sort_keys=True)
+        and can not in json.dumps(r8)
         and r8["jkt"] is None
     ):
         killed += 1
@@ -964,4 +964,4 @@ def run_self_tests() -> dict[str, object]:
 if __name__ == "__main__":
     out = run_self_tests()
     assert out["all_passed"] is True
-    print(json.dumps(out, sort_keys=True))
+    print(json.dumps(out))

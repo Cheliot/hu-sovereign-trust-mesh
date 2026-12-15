@@ -609,7 +609,7 @@ def run_self_tests():
     r8_clean = _m5.redact_pii_and_secrets_rule14({"prose": f"deg=77 [{r8['receipt_id']}] for {pii_m}"}, salt=salt)["sanitized"]["prose"]
     st8 = _stl(ch8, 4, trusted_receipt_pubkeys=tpubs, receipts=[r8], prose_delivery=r8_clean, delivery_dpop_proof_jws=_prf("jti-d8", 2))
     er8 = _erc(st8, f"{pii_m}:{sec_t}")
-    dump = json.dumps([ch8, st8, er8], sort_keys=True)
+    dump = json.dumps([ch8, st8, er8])
     k08 = _stops(lambda: _chk_salt(b"short_15_bytes!")) and (pii_m not in dump) and (sec_t not in dump) and _ver_erc(er8, arb_pub) and st8.get("state") == "SETTLED"
 
     m_res = {"M01": k01, "M02": k02, "M03": k03, "M04": k04, "M05": k05, "M06": k06, "M07": k07, "M08": k08}
@@ -621,4 +621,4 @@ def run_self_tests():
 if __name__ == "__main__":
     out = run_self_tests()
     assert out["all_passed"] is True
-    print(json.dumps(out, sort_keys=True))
+    print(json.dumps(out))
